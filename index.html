@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arch Stone — تصميمات GRC · GRB · زخارف جبسية</title>
+  <meta name="description" content="Arch Stone — تصميم وتنفيذ GRC, GRB وزخارف جبسية بمظهر فاخر وجودة عالية.">
+  <meta name="theme-color" content="#ffffff" />
+
+  <!-- خطوط -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome (لأيقونات السوشيال) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ===========================
+       Variables / Reset
+       =========================== */
+    :root{
+      --bg: #ffffff;
+      --text: #111111;
+      --muted: #666666;
+      --gold: #d4af37; /* ذهبي مختلف */
+      --gold-dark: #aa8b2a;
+      --accent: rgba(212,175,55,0.08);
+      --nav-h: 80px;
+      --container: 1300px;
+      --transition: 360ms cubic-bezier(.2,.9,.3,1);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;padding:0;font-family:"Cairo","Playfair Display",system-ui; -webkit-font-smoothing:antialiased}
+    body{background:var(--bg);color:var(--text);line-height:1.55;-webkit-text-size-adjust:100%}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;height:auto;display:block}
+
+    /* ===========================
+       Topbar / Header
+       =========================== */
+    .topbar{
+      position:fixed;top:0;right:0;left:0;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;
+      padding:10px 28px;z-index:9999;background:linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,255,255,0.9));
+      box-shadow:0 8px 30px rgba(0,0,0,0.05);backdrop-filter: blur(6px);
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo {
+      display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;
+      background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#fff;font-weight:900;
+      box-shadow:0 10px 30px rgba(170,139,42,0.12);
+    }
+    .brand .txt{display:flex;flex-direction:column}
+    .brand .title{font-weight:900;font-size:16px}
+    .brand .sub{font-size:12px;color:var(--muted)}
+    nav ul{display:flex;gap:14px;list-style:none;margin:0;padding:0;align-items:center}
+    nav a{padding:8px 10px;border-radius:8px;transition:background var(--transition)}
+    nav a:hover{background:var(--accent)}
+    .cta{background:var(--gold);color:#fff;padding:8px 12px;border-radius:10px;font-weight:800;box-shadow:0 10px 30px rgba(212,175,55,0.12)}
+    .hamb{display:none;font-size:20px;padding:8px;border-radius:8px;cursor:pointer}
+
+    /* ===========================
+       HERO / FULLSCREEN BANNER
+       =========================== */
+    .hero{
+      position:relative;height:100vh;min-height:600px;width:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;
+    }
+    .slides{position:absolute;inset:0;z-index:1;display:block}
+    .slide{
+      position:absolute;inset:0;background-position:center;background-size:cover;opacity:0;transform:scale(1);
+      transition:opacity 800ms ease, transform 11000ms linear;will-change:opacity,transform;
+    }
+    .slide.active{opacity:1;transform:scale(1.06);z-index:2}
+    .slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(3,3,3,0.14), rgba(3,3,3,0.34));}
+
+    /* hero overlay content */
+    .hero-wrap{position:relative;z-index:6;width:100%;max-width:var(--container);padding:24px;display:flex;justify-content:flex-end;align-items:flex-end;height:100%}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));padding:20px;border-radius:12px;color:#fff;text-align:right;backdrop-filter: blur(4px);max-width:980px}
+    .hero-eyebrow{display:inline-block;background:rgba(255,255,255,0.06);padding:6px 12px;border-radius:999px;font-weight:800;margin-bottom:12px}
+    .hero-title{font-family:"Playfair Display", serif;font-size:clamp(28px,5vw,56px);margin:6px 0 10px;line-height:1;font-weight:700;text-shadow:0 12px 30px rgba(0,0,0,0.45)}
+    .hero-desc{font-size:clamp(14px,1.4vw,18px);opacity:0.95;margin:0 0 18px}
+    .hero-actions{display:flex;gap:12px;justify-content:flex-end}
+
+    /* text animation (fade in/out) */
+    .fade-txt{opacity:0;transform:translateY(8px);transition:opacity 420ms ease, transform 420ms ease}
+    .fade-txt.show{opacity:1;transform:translateY(0)}
+
+    /* dots */
+    .dots{position:absolute;left:18px;bottom:18px;z-index:9;display:flex;gap:8px}
+    .dot{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,0.38);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.18)}
+    .dot.active{background:var(--gold)}
+
+    /* small caption */
+    .slide-caption{position:absolute;left:18px;bottom:72px;z-index:9;color:#fff;max-width:420px;display:none}
+    @media(min-width:900px){ .slide-caption{display:block} }
+
+    /* ===========================
+       Floating social & WhatsApp
+       =========================== */
+    .floating-bar{position:fixed;left:18px;bottom:18px;z-index:99999;display:flex;flex-direction:column;gap:10px}
+    .social-fab{background:#fff;border-radius:999px;padding:10px;box-shadow:0 12px 40px rgba(0,0,0,0.08);display:flex;align-items:center;justify-content:center}
+    .whatsapp-fab{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#fff;padding:10px 14px;border-radius:999px;font-weight:800;box-shadow:0 18px 60px rgba(170,139,42,0.12)}
+
+    /* ===========================
+       Main layout
+       =========================== */
+    main{padding-top:calc(var(--nav-h) + 8px)}
+    section{max-width:var(--container);margin:0 auto;padding:56px 20px;border-bottom:1px solid rgba(0,0,0,0.04)}
+    h2.section-title{margin:0 0 8px;font-size:22px}
+    p.lead{color:var(--muted);margin:0 0 18px}
+
+    /* ===========================
+       Gallery (very large)
+       =========================== */
+    .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+    .filters button{padding:8px 12px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);background:transparent;cursor:pointer}
+    .filters button.active{background:var(--gold);color:#fff;border-color:var(--gold)}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 16px 50px rgba(0,0,0,0.06);cursor:pointer;transition:transform var(--transition), box-shadow var(--transition)}
+    .card:hover{transform:translateY(-8px);box-shadow:0 30px 90px rgba(0,0,0,0.12)}
+    .thumb{height:260px;background-position:center;background-size:cover}
+    .meta{padding:14px}
+    .tag{display:inline-block;padding:6px 10px;border-radius:10px;background:rgba(212,175,55,0.08);color:var(--gold);font-weight:800}
+
+    /* ===========================
+       Materials / services
+       =========================== */
+    .materials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .material-card{background:#fff;border-radius:12px;padding:14px;box-shadow:0 12px 36px rgba(0,0,0,0.06)}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .service-card{background:#fff;border-radius:12px;padding:18px;box-shadow:0 12px 36px rgba(0,0,0,0.06)}
+
+    /* ===========================
+       Contact / Map
+       =========================== */
+    .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .contact-card{background:#fff;padding:18px;border-radius:12px;box-shadow:0 12px 34px rgba(0,0,0,0.06)}
+    .map-wrap{border-radius:12px;overflow:hidden;box-shadow:0 12px 36px rgba(0,0,0,0.06)}
+
+    /* ===========================
+       Lightbox
+       =========================== */
+    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.92);display:none;align-items:center;justify-content:center;z-index:10000;padding:20px}
+    .lightbox.open{display:flex}
+    .lightbox-inner{max-width:1200px;width:100%;max-height:92vh;display:flex;align-items:center;justify-content:center;position:relative}
+    .lightbox-inner img{max-width:100%;max-height:92vh;border-radius:12px;box-shadow:0 30px 90px rgba(0,0,0,0.8)}
+    .lb-close, .lb-prev, .lb-next{position:absolute;background:rgba(255,255,255,0.06);color:#fff;border:none;padding:12px 14px;border-radius:10px;cursor:pointer}
+    .lb-close{top:18px;right:18px}
+    .lb-prev{left:18px;top:50%;transform:translateY(-50%)}
+    .lb-next{right:18px;top:50%;transform:translateY(-50%)}
+    .lb-caption{position:absolute;left:18px;bottom:18px;color:#fff;padding:8px 12px;background:rgba(0,0,0,0.32);border-radius:8px;font-weight:700}
+
+    /* ===========================
+       Footer
+       =========================== */
+    footer{background:#0b0b0b;color:#fff;padding:36px 20px}
+    .footer-grid{display:flex;gap:20px;max-width:var(--container);margin:0 auto;flex-wrap:wrap;align-items:flex-start;justify-content:space-between}
+    .socials a{display:inline-block;margin-left:10px;color:#fff;font-size:20px}
+
+    /* ===========================
+       Responsive
+       =========================== */
+    @media(max-width:1100px){
+      .grid{grid-template-columns:repeat(3,1fr)}
+      .materials-grid{grid-template-columns:repeat(2,1fr)}
+      .services{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:780px){
+      nav ul{display:none}
+      .hamb{display:block}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .hero-card{padding:12px}
+      .hero-title{font-size:clamp(20px,7vw,36px)}
+      .slide-caption{display:none}
+    }
+    @media(max-width:420px){
+      .grid{grid-template-columns:1fr}
+      .hero-card{padding:10px;border-radius:8px}
+      .brand .title{font-size:14px}
+    }
+
+    /* small utils */
+    .muted{color:var(--muted)}
+    .center{text-align:center}
+  </style>
+</head>
+<body>
+
+  <!-- =========================
+       TOPBAR / NAV
+       ========================= -->
+  <header class="topbar" role="banner" aria-label="شريط التنقل">
+    <div class="brand" aria-hidden="false">
+      <div class="logo">AS</div>
+      <div class="txt">
+        <div class="title">Arch Stone</div>
+        <div class="sub">GRC · GRB · زخارف جبسية</div>
+      </div>
+    </div>
+
+    <nav role="navigation" aria-label="القائمة الرئيسية">
+      <ul>
+        <li><a href="#home">الرئيسية</a></li>
+        <li><a href="#projects">المعرض</a></li>
+        <li><a href="#materials">الخامات</a></li>
+        <li><a href="#services">خدماتنا</a></li>
+        <li><a href="#about">من نحن</a></li>
+        <li><a href="#contact" class="cta">تواصل</a></li>
+      </ul>
+    </nav>
+
+    <div style="display:flex;align-items:center;gap:10px">
+      <a href="tel:+201204441650" class="muted small"><i class="fa fa-phone"></i>&nbsp;+20 120 444 1650</a>
+      <div class="hamb" id="hambBtn"><i class="fa fa-bars"></i></div>
+    </div>
+  </header>
+
+  <!-- =========================
+       HERO / FULLSCREEN BANNER
+       ========================= -->
+  <section id="home" class="hero" aria-label="بانر Arch Stone">
+    <div class="slides" aria-hidden="false">
+      <div class="slide active" data-title="Arch Stone — إبداع يُترجم إلى فخامة" data-sub="GRC و GRB بجودة لا تُضاهى" style="background-image:url('images/10.jpg.jpg')"></div>
+      <div class="slide" data-title="زخارف جبسية راقية تناسب جميع التصاميم" data-sub="تفاصيل دقيقة وتنفيذ محترف" style="background-image:url('images/11.jpg.jpg')"></div>
+      <div class="slide" data-title="نحو فن معماري متكامل" data-sub="واجهات وديكورات متميزة" style="background-image:url('images/12.jpg.jpg')"></div>
+      <div class="slide" data-title="الجمال في كل تفصيلة" data-sub="تفصيل حسب المقاس والذوق" style="background-image:url('images/13.jpg.jpg')"></div>
+      <div class="slide" data-title="تنفيذ وتسليم محترف" data-sub="التزام ومتابعة حتى التسليم" style="background-image:url('images/14.jpg.jpg')"></div>
+    </div>
+
+    <div class="hero-wrap" role="region" aria-label="محتوى البانر">
+      <div class="hero-card" role="article" aria-live="polite">
+        <div class="hero-eyebrow fade-txt" id="hb-eyebrow">تصميم — تنفيذ — تشطيب</div>
+        <h1 class="hero-title fade-txt show" id="hb-title">Arch Stone — إبداع يُترجم إلى فخامة</h1>
+        <p class="hero-desc fade-txt show" id="hb-desc">نفّذ مشروعك بجودة ومظهر فخم — مختصون في GRC, GRB والزخارف الجبسية.</p>
+
+        <div class="hero-actions">
+          <a class="cta" href="#projects">شاهد المعرض</a>
+          <a class="cta" href="#contact" style="background:#fff;color:var(--gold);border:1px solid rgba(255,255,255,0.06)">اطلب عرض</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="dots" id="dots" role="tablist" aria-label="اختيارات البانر"></div>
+    <div class="slide-caption" id="slideCaption" aria-hidden="true"></div>
+  </section>
+
+  <!-- Floating social & whatsapp -->
+  <div class="floating-bar" aria-hidden="false">
+    <a class="social-fab" href="https://www.facebook.com/share/1Ewi2FKS8s/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+    <a class="social-fab" href="https://www.instagram.com/archstone76?igsh=MWhqaTdxaWd0d3Zn" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a class="social-fab" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+    <a class="whatsapp-fab" href="https://wa.me/201204441650" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa fa-whatsapp"></i>&nbsp;01204441650</a>
+  </div>
+
+  <!-- =========================
+       MAIN
+       ========================= -->
+  <main>
+
+    <!-- =========================
+         PROJECTS / GALLERY (Large)
+         ========================= -->
+    <section id="projects" aria-label="معرض المشاريع">
+      <h2 class="section-title">معرض المشاريع — أعمال Arch Stone</h2>
+      <p class="lead">شبكة ضخمة من المشاريع في GRC, GRB والزخارف. اضغط على أي صورة لعرضها بحجم كامل.</p>
+
+      <div class="filters" id="filters">
+        <button data-filter="all" class="active">الكل</button>
+        <button data-filter="interior">ديكور داخلي</button>
+        <button data-filter="facade">واجهات</button>
+        <button data-filter="plaster">زخارف جبسية</button>
+        <button data-filter="custom">تفصيل خاص</button>
+      </div>
+
+      <div class="grid" id="galleryGrid" aria-live="polite">
+        <!-- We'll include many items to make gallery large; you can replace any URL with your own images -->
+        <!-- Item 1 -->
+        <article class="card" data-src="https://images.unsplash.com/photo-1523413651479-597eb2da0ad6?auto=format&fit=crop&w=1600&q=80" data-type="interior" data-caption="صالون كلاسيك — Arch Stone">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1523413651479-597eb2da0ad6?auto=format&fit=crop&w=900&q=60')"></div>
+          <div class="meta"><strong>صالون كلاسيك</strong><div style="margin-top:8px"><span class="tag">GRC</span></div></div>
+        </article>
+
+        <!-- Item 2 -->
+        <article class="card" data-src="https://images.unsplash.com/photo-1485633859300-0c3a7b9b1a1f?auto=format&fit=crop&w=1600&q=80" data-type="plaster" data-caption="سقف مزخرف داخلي">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1485633859300-0c3a7b9b1a1f?auto=format&fit=crop&w=900&q=60')"></div>
+          <div class="meta"><strong>سقف مزخرف</strong><div style="margin-top:8px"><span class="tag">جبس</span></div></div>
+        </article>
+
+        <!-- Item 3 -->
+        <article class="card" data-src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1600&q=80" data-type="facade" data-caption="واجهة حجرية أنيقة">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=900&q=60')"></div>
+          <div class="meta"><strong>واجهة حجرية</strong><div style="margin-top:8px"><span class="tag">GRB</span></div></div>
+        </article>
+
+        <!-- Item 4 -->
+        <article class="card" data-src="https://images.unsplash.com/photo-1505691723518-36a2f9be2cde?auto=format&fit=crop&w=1600&q=80" data-type="custom" data-caption="تفصيل زخرفي فريد">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1505691723518-36a2f9be2cde?auto=format&fit=crop&w=900&q=60')"></div>
+          <div class="meta"><strong>تفصيل زخرفي</strong><div style="margin-top:8px"><span class="tag">تفصيل</span></div></div>
+        </article>
+
+        <!-- Item 5 -->
+        <article class="card" data-src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1600&q=80" data-type="interior" data-caption="ديكور داخلي فاخر">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=900&q=60')"></div>
+          <div class="meta"><strong>ديكور داخلي فاخر</strong><div style="margin-top:8px"><span class="tag">GRC</span></div></div>
+        </article>
+
+        <!-- Item 6 -->
+        <article class="card" data-src="https://images.unsplash.com/photo-1582719478141-9f6bff7a2a35?auto=format&fit=crop&w=1600&q=80" data-type="facade" data-caption="مدخل احترافي">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1582719478141-9f6bff7a2a35?auto=format&fit=crop&w=900&q=60')"></div>
+          <div class="meta"><strong>مدخل احترافي</strong><div style="margin-top:8px"><span class="tag">واجهات</span></div></div>
+        </article>
+
+        <!-- Item 7 -->
+        <article class="card" data-src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80" data-type="plaster" data-caption="قواعد زخرفية">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=60')"></div>
+          <div class="meta"><strong>قواعد زخرفية</strong><div style="margin-top:8px"><span class="tag">جبس</span></div></div>
+        </article>
+
+        <!-- Item 8 -->
+        <article class="card" data-src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1600&q=80" data-type="interior" data-caption="صالون مودرن">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=60')"></div>
+          <div class="meta"><strong>صالون مودرن</strong><div style="margin-top:8px"><span class="tag">GRC</span></div></div>
+        </article>
+
+        <!-- Item 9 -->
+        <article class="card" data-src="https://images.unsplash.com/photo-1535914254981-b5012eebbd15?auto=format&fit=crop&w=1600&q=80" data-type="facade" data-caption="واجهة فخمة">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1535914254981-b5012eebbd15?auto=format&fit=crop&w=900&q=60')"></div>
+          <div class="meta"><strong>واجهة فخمة</strong><div style="margin-top:8px"><span class="tag">GRB</span></div></div>
+        </article>
+
+        <!-- Item 10 -->
+        <article class="card" data-src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1600&q=80" data-type="plaster" data-caption="تفاصيل جبسية دقيقة">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=900&q=60')"></div>
+          <div class="meta"><strong>تفاصيل جبسية دقيقة</strong><div style="margin-top:8px"><span class="tag">جبس</span></div></div>
+        </article>
+
+        <!-- Item 11 -->
+        <article class="card" data-src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1600&q=80" data-type="facade" data-caption="واجهة بتصميم عصري">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=900&q=60')"></div>
+          <div class="meta"><strong>واجهة عصريّة</strong><div style="margin-top:8px"><span class="tag">واجهات</span></div></div>
+        </article>
+
+        <!-- Item 12 -->
+        <article class="card" data-src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=1600&q=80" data-type="plaster" data-caption="زخارف جدارية">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=900&q=60')"></div>
+          <div class="meta"><strong>زخارف جدارية</strong><div style="margin-top:8px"><span class="tag">جبس</span></div></div>
+        </article>
+
+        <!-- Item 13 -->
+        <article class="card" data-src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=1600&q=80" data-type="interior" data-caption="جلسات داخلية">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=60')"></div>
+          <div class="meta"><strong>جلسات داخلية</strong><div style="margin-top:8px"><span class="tag">GRC</span></div></div>
+        </article>
+
+        <!-- Item 14 -->
+        <article class="card" data-src="https://images.unsplash.com/photo-1505692794403-77f3b4b14fdf?auto=format&fit=crop&w=1600&q=80" data-type="facade" data-caption="مدخل أنيق">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1505692794403-77f3b4b14fdf?auto=format&fit=crop&w=900&q=60')"></div>
+          <div class="meta"><strong>مدخل أنيق</strong><div style="margin-top:8px"><span class="tag">واجهات</span></div></div>
+        </article>
+
+        <!-- Item 15 -->
+        <article class="card" data-src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1600&q=80" data-type="interior" data-caption="صالون ملكي">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=900&q=60')"></div>
+          <div class="meta"><strong>صالون ملكي</strong><div style="margin-top:8px"><span class="tag">GRC</span></div></div>
+        </article>
+
+        <!-- Item 16 -->
+        <article class="card" data-src="https://images.unsplash.com/photo-1531853122088-7c45a4d5f8e0?auto=format&fit=crop&w=1600&q=80" data-type="plaster" data-caption="تفاصيل جبسية فاخرة">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1531853122088-7c45a4d5f8e0?auto=format&fit=crop&w=900&q=60')"></div>
+          <div class="meta"><strong>تفاصيل جبسية فاخرة</strong><div style="margin-top:8px"><span class="tag">جبس</span></div></div>
+        </article>
+
+        <!-- Item 17 -->
+        <article class="card" data-src="https://images.unsplash.com/photo-1508898578281-774ac4893aee?auto=format&fit=crop&w=1600&q=80" data-type="custom" data-caption="تفصيل حسب الطلب 1">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1508898578281-774ac4893aee?auto=format&fit=crop&w=900&q=60')"></div>
+          <div class="meta"><strong>تفصيل حسب الطلب 1</strong><div style="margin-top:8px"><span class="tag">تفصيل</span></div></div>
+        </article>
+
+        <!-- Item 18 -->
+        <article class="card" data-src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1600&q=80" data-type="facade" data-caption="واجهة حديثة">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=900&q=60')"></div>
+          <div class="meta"><strong>واجهة حديثة</strong><div style="margin-top:8px"><span class="tag">GRB</span></div></div>
+        </article>
+
+        <!-- Item 19 -->
+        <article class="card" data-src="https://images.unsplash.com/photo-1472220625704-91e1462799b2?auto=format&fit=crop&w=1600&q=80" data-type="plaster" data-caption="زخارف سقف كلاسيكية">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1472220625704-91e1462799b2?auto=format&fit=crop&w=900&q=60')"></div>
+          <div class="meta"><strong>زخارف سقف كلاسيكية</strong><div style="margin-top:8px"><span class="tag">جبس</span></div></div>
+        </article>
+
+        <!-- Item 20 -->
+        <article class="card" data-src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80" data-type="custom" data-caption="لوحة زخرفية مبتكرة">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=60')"></div>
+          <div class="meta"><strong>لوحة زخرفية مبتكرة</strong><div style="margin-top:8px"><span class="tag">تفصيل</span></div></div>
+        </article>
+
+        <!-- Item 21 -->
+        <article class="card" data-src="https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=1600&q=80" data-type="interior" data-caption="صالون واسع">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=900&q=60')"></div>
+          <div class="meta"><strong>صالون واسع</strong><div style="margin-top:8px"><span class="tag">GRC</span></div></div>
+        </article>
+
+        <!-- Item 22 -->
+        <article class="card" data-src="https://images.unsplash.com/photo-1481277542470-605612bd2d61?auto=format&fit=crop&w=1600&q=80" data-type="plaster" data-caption="تفاصيل سقف مميزة">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1481277542470-605612bd2d61?auto=format&fit=crop&w=900&q=60')"></div>
+          <div class="meta"><strong>تفاصيل سقف مميزة</strong><div style="margin-top:8px"><span class="tag">جبس</span></div></div>
+        </article>
+
+        <!-- Item 23 -->
+        <article class="card" data-src="https://images.unsplash.com/photo-1549187774-b4e9a5d3a9a5?auto=format&fit=crop&w=1600&q=80" data-type="custom" data-caption="لوحة زخرفية 2">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1549187774-b4e9a5d3a9a5?auto=format&fit=crop&w=900&q=60')"></div>
+          <div class="meta"><strong>لوحة زخرفية 2</strong><div style="margin-top:8px"><span class="tag">تفصيل</span></div></div>
+        </article>
+
+        <!-- Item 24 -->
+        <article class="card" data-src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=1600&q=80" data-type="facade" data-caption="واجهة بلمسات ذهبية">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=900&q=60')"></div>
+          <div class="meta"><strong>واجهة بلمسات ذهبية</strong><div style="margin-top:8px"><span class="tag">GRB</span></div></div>
+        </article>
+
+        <!-- Item 25 -->
+        <article class="card" data-src="https://images.unsplash.com/photo-1492724441997-5dc865305da7?auto=format&fit=crop&w=1600&q=80" data-type="interior" data-caption="تصميم صالة">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1492724441997-5dc865305da7?auto=format&fit=crop&w=900&q=60')"></div>
+          <div class="meta"><strong>تصميم صالة</strong><div style="margin-top:8px"><span class="tag">GRC</span></div></div>
+        </article>
+
+        <!-- Item 26 -->
+        <article class="card" data-src="https://images.unsplash.com/photo-1496317899792-9d7dbcd928a1?auto=format&fit=crop&w=1600&q=80" data-type="facade" data-caption="واجهة كلاسيكية 2">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1496317899792-9d7dbcd928a1?auto=format&fit=crop&w=900&q=60')"></div>
+          <div class="meta"><strong>واجهة كلاسيكية 2</strong><div style="margin-top:8px"><span class="tag">GRB</span></div></div>
+        </article>
+
+        <!-- Item 27 -->
+        <article class="card" data-src="https://images.unsplash.com/photo-1472220625704-91e1462799b2?auto=format&fit=crop&w=1600&q=80" data-type="plaster" data-caption="قبة زخرفية">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1472220625704-91e1462799b2?auto=format&fit=crop&w=900&q=60')"></div>
+          <div class="meta"><strong>قبة زخرفية</strong><div style="margin-top:8px"><span class="tag">جبس</span></div></div>
+        </article>
+
+        <!-- Item 28 -->
+        <article class="card" data-src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80" data-type="custom" data-caption="تفصيل فني 3">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=60')"></div>
+          <div class="meta"><strong>تفصيل فني 3</strong><div style="margin-top:8px"><span class="tag">تفصيل</span></div></div>
+        </article>
+
+        <!-- Item 29 -->
+        <article class="card" data-src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1600&q=80" data-type="interior" data-caption="صالون 5">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=900&q=60')"></div>
+          <div class="meta"><strong>صالون 5</strong><div style="margin-top:8px"><span class="tag">GRC</span></div></div>
+        </article>
+
+        <!-- Item 30 -->
+        <article class="card" data-src="https://images.unsplash.com/photo-1483058712412-4245e9b90334?auto=format&fit=crop&w=1600&q=80" data-type="interior" data-caption="جلسة داخلية 3">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1483058712412-4245e9b90334?auto=format&fit=crop&w=900&q=60')"></div>
+          <div class="meta"><strong>جلسة داخلية 3</strong><div style="margin-top:8px"><span class="tag">GRC</span></div></div>
+        </article>
+
+        <!-- Add more items easily by copying above article blocks to expand gallery -->
+      </div>
+    </section>
+
+    <!-- =========================
+         MATERIALS / الخامات
+         ========================= -->
+    <section id="materials" aria-label="الخامات">
+      <h2 class="section-title">الخامات والمواد</h2>
+      <p class="lead">تعرف على المواد التي نعمل بها مع أمثلة وصور توضيحية.</p>
+
+      <div class="materials-grid">
+        <div class="material-card">
+          <h3>GRC — Glassfiber Reinforced Concrete</h3>
+          <p class="muted">خامة مرنة وخفيفة الوزن, تستعمل في الواجهات والزخارف وتسمح بتفاصيل دقيقة.</p>
+          <div style="margin-top:12px"><img src="https://images.unsplash.com/photo-1520975673476-8c48f1efb4b9?auto=format&fit=crop&w=900&q=60" alt="GRC sample" style="border-radius:8px;width:100%"></div>
+        </div>
+
+        <div class="material-card">
+          <h3>GRB / Variants</h3>
+          <p class="muted">أنظمة مخصصة للواجهات مع مقاومة أعلى للعوامل الجوية ومدى حياة أطول.</p>
+          <div style="margin-top:12px"><img src="https://images.unsplash.com/photo-1505691723518-36a2f9be2cde?auto=format&fit=crop&w=900&q=60" alt="GRB sample" style="border-radius:8px;width:100%"></div>
+        </div>
+
+        <div class="material-card">
+          <h3>زخارف جبسية — Plasterwork</h3>
+          <p class="muted">تفاصيل زخرفية داخلية قابلة للتشطيب الذهبي والدهانات الراقية.</p>
+          <div style="margin-top:12px"><img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=900&q=60" alt="Plaster sample" style="border-radius:8px;width:100%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         SERVICES
+         ========================= -->
+    <section id="services" aria-label="خدماتنا">
+      <h2 class="section-title">خدماتنا</h2>
+      <p class="lead">من التصميم حتى التركيب والمتابعة — حلول شاملة لمشروعاتك.</p>
+
+      <div class="services">
+        <div class="service-card">
+          <h3>تصميم ثلاثي الأبعاد ورسومات تنفيذية</h3>
+          <p class="muted">نماذج 3D ورسومات تفصيلية لتسهيل التنفيذ وضمان الصورة النهائية.</p>
+        </div>
+
+        <div class="service-card">
+          <h3>تنفيذ واجهات وتركيبات</h3>
+          <p class="muted">فرق تنفيذ مدربة على أعلى معايير الأمان والجودة.</p>
+        </div>
+
+        <div class="service-card">
+          <h3>زخارف داخلية وترميم</h3>
+          <p class="muted">تفصيل زخارف داخلية وترميم الأعمال القديمة بخبرة.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         ABOUT
+         ========================= -->
+    <section id="about" aria-label="من نحن">
+      <h2 class="section-title">من نحن</h2>
+      <p class="lead">Arch Stone خبرة ومهارة في التفاصيل المعمارية والزخارف. فريق مكوّن من مهندسين ومصممين وحرفيين.</p>
+
+      <div class="about-grid" style="margin-top:18px">
+        <div>
+          <p>نعمل على تقديم حلول تصميمية و تنفيذية كاملة — من الفكرة إلى التسليم والمتابعة ما بعد التسليم.</p>
+          <ul style="margin-top:12px">
+            <li>تصميم احترافي ونماذج 3D</li>
+            <li>معدات ومواد مضمونة</li>
+            <li>ضمان ومتابعة بعد التسليم</li>
+          </ul>
+        </div>
+        <div><img src="images/12.jpg.jpg" alt="عن Arch Stone" style="border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,0.08)"></div>
+      </div>
+    </section>
+
+    <!-- =========================
+         CTA BAND
+         ========================= -->
+    <section aria-label="اطلب عرض">
+      <div style="max-width:var(--container);margin:0 auto;padding:0 20px">
+        <div style="background:linear-gradient(90deg, rgba(212,175,55,0.06), rgba(212,175,55,0.02));padding:20px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:12px">
+          <div>
+            <h3 style="margin:0">حابب نبدأ مشروعك؟</h3>
+            <p class="muted" style="margin:6px 0 0">ارسل لنا مساحة المشروع وصور المكان وسنقدم عرض سعر مناسب خلال 24 ساعة.</p>
+          </div>
+          <div style="display:flex;gap:10px">
+            <a class="cta" href="#contact">اطلب عرض</a>
+            <a class="cta" href="tel:+201204441650" style="background:#fff;color:var(--gold)">اتصل الآن</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         CONTACT + GOOGLE MAP
+         ========================= -->
+    <section id="contact" aria-label="تواصل معنا">
+      <h2 class="section-title">تواصل معنا</h2>
+      <p class="lead">اختر طريقة التواصل المفضلة: اتصال مباشر، واتساب، أو املأ النموذج وسنرد عليك.</p>
+
+      <div class="contact-grid" style="margin-top:18px">
+        <div class="contact-card">
+          <h4>اتصال مباشر</h4>
+          <p class="muted">للمشروعات العاجلة اتصل على الرقم التالي:</p>
+          <p style="font-weight:800;margin:12px 0">+20 120 444 1650</p>
+          <a class="cta" href="tel:+201204441650">اتصل الآن</a>
+        </div>
+
+        <div class="contact-card">
+          <h4>واتساب</h4>
+          <p class="muted">ارسال صور المكان للمسح وسنرد بعرض سريع.</p>
+          <p style="font-weight:800;margin:12px 0">+20 120 444 1650</p>
+          <a class="cta" href="https://wa.me/201204441650" style="background:#25D366">رسالة واتساب</a>
+        </div>
+
+        <div class="contact-card">
+          <h4>راسلنا</h4>
+          <form id="contactForm" onsubmit="event.preventDefault(); handleContact();" style="display:flex;flex-direction:column;gap:10px">
+            <input id="cf-name" type="text" placeholder="الاسم" required style="padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)">
+            <input id="cf-phone" type="tel" placeholder="رقم الهاتف" required style="padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)">
+            <textarea id="cf-msg" rows="4" placeholder="نبذة عن المشروع أو أرفق الصور عبر واتساب" style="padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)"></textarea>
+            <button class="cta" type="submit">إرسال</button>
+          </form>
+        </div>
+      </div>
+
+      <div style="max-width:var(--container);margin:24px auto 0;padding:0 20px">
+        <h4 style="margin:0 0 10px">موقعنا على الخريطة</h4>
+        <div class="map-wrap">
+          <!-- ضع رابط الخريطة الخاص بك هنا لو تريده، الآن iframe تجريبي -->
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6899.123456789012!2d31.234567!3d30.045678!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x145...%3A0xabcdef1234567890!2sCairo!5e0!3m2!1sar!2seg!4v0000000000000"
+            width="100%" height="360" style="border:0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================
+       LIGHTBOX
+       ========================= -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lightbox-inner">
+      <button class="lb-close" id="lbClose" aria-label="إغلاق (Esc)"><i class="fa fa-times"></i></button>
+      <button class="lb-prev" id="lbPrev" aria-label="السابق"><i class="fa fa-chevron-right"></i></button>
+      <img id="lbImage" src="" alt="">
+      <button class="lb-next" id="lbNext" aria-label="التالي"><i class="fa fa-chevron-left"></i></button>
+      <div class="lb-caption" id="lbCaption"></div>
+    </div>
+  </div>
+
+  <!-- =========================
+       FOOTER
+       ========================= -->
+  <footer>
+    <div class="footer-grid">
+      <div style="max-width:420px">
+        <h3 style="margin:0 0 6px">Arch Stone</h3>
+        <div style="color:var(--muted);margin-bottom:8px">GRC · GRB · زخارف جبسية</div>
+        <div style="color:var(--muted)">خبرة ومهارة في التفاصيل المعمارية. تواصل معنا وابدأ مشروعك اليوم.</div>
+        <div style="margin-top:14px;color:var(--muted)">© <span id="year"></span> Arch Stone</div>
+      </div>
+
+      <div>
+        <h4 style="margin:0 0 6px">روابط سريعة</h4>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">
+          <a href="#projects">المعرض</a>
+          <a href="#materials">الخامات</a>
+          <a href="#services">خدماتنا</a>
+          <a href="#about">من نحن</a>
+          <a href="#contact">تواصل</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 style="margin:0 0 6px">تابعنا</h4>
+        <div class="socials" style="margin-top:10px">
+          <a href="https://www.facebook.com/share/1Ewi2FKS8s/?mibextid=wwXIfr" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook"></i></a>
+          <a href="https://www.instagram.com/archstone76?igsh=MWhqaTdxaWd0d3Zn" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://www.tiktok.com" aria-label="TikTok" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="https://wa.me/201204441650" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fa fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================
+       SCRIPTS (Slider, Gallery, Lightbox, Filters, Contact)
+       ========================= -->
+  <script>
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const hambBtn = document.getElementById('hambBtn');
+    if(hambBtn){
+      hambBtn.addEventListener('click', () => {
+        const nav = document.querySelector('nav ul');
+        if(!nav) return;
+        if(nav.style.display === 'flex'){ nav.style.display = ''; }
+        else {
+          nav.style.display = 'flex';
+          nav.style.flexDirection = 'column';
+          nav.style.position = 'absolute';
+          nav.style.top = 'calc(var(--nav-h) + 8px)';
+          nav.style.right = '18px';
+          nav.style.background = '#fff';
+          nav.style.padding = '10px';
+          nav.style.borderRadius = '8px';
+          nav.style.boxShadow = '0 18px 60px rgba(0,0,0,0.08)';
+        }
+      });
+    }
+
+    /* HERO: faster transitions + fade text */
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const dotsWrap = document.getElementById('dots');
+    const titleEl = document.getElementById('hb-title');
+    const descEl = document.getElementById('hb-desc');
+    const eyebrowEl = document.getElementById('hb-eyebrow');
+    const slideCaption = document.getElementById('slideCaption');
+    let current = 0;
+    const SLIDE_DELAY = 3000; // أسرع: 3 ثواني لكل صورة
+
+    // build dots
+    slides.forEach((s,i)=>{
+      const d = document.createElement('div');
+      d.className = 'dot' + (i===0 ? ' active' : '');
+      d.setAttribute('role','tab');
+      d.setAttribute('aria-selected', i===0 ? 'true' : 'false');
+      d.addEventListener('click', ()=> goTo(i));
+      dotsWrap.appendChild(d);
+    });
+
+    function updateHeroText(i){
+      const s = slides[i];
+      const title = s.dataset.title || '';
+      const sub = s.dataset.sub || '';
+      // fade out
+      [titleEl, descEl, eyebrowEl].forEach(el => el.classList.remove('show'));
+      // after short delay change text then fade in
+      setTimeout(()=>{
+        titleEl.textContent = title;
+        descEl.textContent = sub;
+        [titleEl, descEl, eyebrowEl].forEach(el => el.classList.add('show'));
+      }, 240);
+      if(slideCaption) slideCaption.textContent = title + " — " + sub;
+    }
+
+    function showSlide(i){
+      slides.forEach((sl, idx)=> sl.classList.toggle('active', idx===i));
+      Array.from(dotsWrap.children).forEach((d, idx)=>{
+        d.classList.toggle('active', idx===i);
+        d.setAttribute('aria-selected', idx===i ? 'true' : 'false');
+      });
+      updateHeroText(i);
+    }
+
+    function nextSlide(){
+      current = (current + 1) % slides.length;
+      showSlide(current);
+    }
+
+    function goTo(i){
+      current = i;
+      showSlide(i);
+      restartTimer();
+    }
+
+    let timer = setInterval(nextSlide, SLIDE_DELAY);
+    function restartTimer(){ clearInterval(timer); timer = setInterval(nextSlide, SLIDE_DELAY); }
+
+    const heroSection = document.querySelector('.hero');
+    if(heroSection){
+      heroSection.addEventListener('mouseenter', ()=> clearInterval(timer));
+      heroSection.addEventListener('mouseleave', ()=> restartTimer());
+    }
+
+    // Ensure initial text shows
+    document.addEventListener('DOMContentLoaded', ()=> {
+      setTimeout(()=> { Array.from(document.querySelectorAll('.fade-txt')).forEach(el=> el.classList.add('show')); }, 120);
+    });
+
+    /* GALLERY FILTERS */
+    const filtersEl = document.getElementById('filters');
+    const galleryGrid = document.getElementById('galleryGrid');
+    let cards = Array.from(document.querySelectorAll('#galleryGrid .card'));
+    if(filtersEl){
+      filtersEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if(!btn) return;
+        Array.from(filtersEl.querySelectorAll('button')).forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        applyFilter(filter);
+      });
+    }
+    function applyFilter(filter){
+      cards.forEach(c => {
+        const type = c.dataset.type;
+        if(filter === 'all' || filter === type) c.style.display = '';
+        else c.style.display = 'none';
+      });
+    }
+
+    /* LIGHTBOX */
+    const lightbox = document.getElementById('lightbox');
+    const lbImage = document.getElementById('lbImage');
+    const lbCaption = document.getElementById('lbCaption');
+    const lbClose = document.getElementById('lbClose');
+    const lbPrev = document.getElementById('lbPrev');
+    const lbNext = document.getElementById('lbNext');
+
+    let gallery = cards.map(c => ({src: c.dataset.src, caption: c.dataset.caption || ''}));
+    let lbIndex = 0;
+
+    function openLightbox(index){
+      lbIndex = index;
+      const item = gallery[lbIndex];
+      lbImage.src = item.src;
+      lbImage.alt = item.caption || '';
+      lbCaption.textContent = item.caption || '';
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden','false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox(){
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden','true');
+      lbImage.src = '';
+      lbCaption.textContent = '';
+      document.body.style.overflow = '';
+    }
+    function prevLB(){ lbIndex = (lbIndex - 1 + gallery.length) % gallery.length; openLightbox(lbIndex); }
+    function nextLB(){ lbIndex = (lbIndex + 1) % gallery.length; openLightbox(lbIndex); }
+
+    cards.forEach((c,i)=> c.addEventListener('click', ()=> openLightbox(i)));
+    lbClose && lbClose.addEventListener('click', closeLightbox);
+    lbPrev && lbPrev.addEventListener('click', prevLB);
+    lbNext && lbNext.addEventListener('click', nextLB);
+    document.addEventListener('keydown', (e) => {
+      if(lightbox.classList.contains('open')){
+        if(e.key === 'Escape') closeLightbox();
+        if(e.key === 'ArrowLeft') prevLB();
+        if(e.key === 'ArrowRight') nextLB();
+      }
+    });
+    lightbox && lightbox.addEventListener('click', (e) => { if(e.target === lightbox) closeLightbox(); });
+
+    /* CONTACT FORM (simple handler) */
+    function handleContact(){
+      const name = document.getElementById('cf-name').value.trim();
+      const phone = document.getElementById('cf-phone').value.trim();
+      const msg = document.getElementById('cf-msg').value.trim();
+      if(!name || !phone){ alert('من فضلك املأ الاسم ورقم الهاتف'); return; }
+      alert('شكرًا ' + name + '، تم استلام طلبك. سنتواصل معك قريبًا.');
+      const form = document.getElementById('contactForm');
+      if(form) form.reset();
+    }
+
+    /* Accessibility: keyboard focus for cards */
+    cards.forEach(c => { c.setAttribute('tabindex','0'); c.addEventListener('keyup', (e)=> { if(e.key === 'Enter') c.click(); }); });
+
+    /* Scroll reveal using IntersectionObserver */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) {
+          entry.target.style.transform = 'translateY(0)';
+          entry.target.style.opacity = '1';
+        }
+      });
+    }, { threshold: 0.12 });
+
+    Array.from(document.querySelectorAll('.service-card, .material-card, .card, .about-grid > div, .contact-card')).forEach(el=>{
+      el.style.transition = 'transform 520ms ease, opacity 520ms ease';
+      el.style.transform = 'translateY(18px)';
+      el.style.opacity = '0';
+      revealObserver.observe(el);
+    });
+
+    /* Preload slide and gallery images */
+    (function preload(){
+      slides.forEach(sl => {
+        const url = (sl.style.backgroundImage || '').replace(/url\(["']?/, '').replace(/["']?\)/,'');
+        if(url){ const i = new Image(); i.src = url; }
+      });
+      gallery.forEach(g => { const im = new Image(); im.src = g.src; });
+    })();
+  </script>
+
+</body>
+</html>
